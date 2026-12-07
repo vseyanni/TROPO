@@ -3,280 +3,337 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Тише, дорогая Мита - мультсериал для подростков и взрослых (16+). Мита, сбежав из дома, встречает эксцентричных куклотерапевтов. Смотрите онлайн!">
-    <meta name="keywords" content="Тише, дорогая Мита, мультсериал, куклотерапия, подростки, взрослые, 16+, драма, комедия, онлайн">
-    <title>Проект TROTA</title>
-    <link rel="stylesheet" href="css\style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m, e, t, r, i, k, a) {
-            m[i] = m[i] || function() {
-                (m[i].a = m[i].a || []).push(arguments)
-            };
-            m[i].l = 1 * new Date();
-            for (var j = 0; j < document.scripts.length; j++) {
-                if (document.scripts[j].src === r) {
-                    return;
-                }
-            }
-            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-        })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    <title>МИТА ЛОВИТ ЛЕМО НАД | Проект ТРОПО</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Russo+One&display=swap" rel="stylesheet">
 
-        ym(101394551, "init", {
-            clickmap: true,
-            trackLinks: true,
-            accurateTrackBounce: true,
-            webvisor: true
-        });
-    </script>
-    <noscript>
-        <div><img src="https://mc.yandex.ru/watch/101394551" style="position:absolute; left:-9999px;" alt="" /></div>
-    </noscript>
-    <!-- /Yandex.Metrika counter -->
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #CBA6F7 0%, #F5C2E7 50%, #89DCEB 100%);
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --border-color: #2d2d2d;
+            --accent-yellow: #f9e2af;
+            --text-main: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Courier New', Courier, monospace; 
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .window {
+            background: var(--glass-bg);
+            border: 3px solid var(--border-color);
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, #8b5cf6, #c084fc);
+            color: white;
+            padding: 8px 12px;
+            font-family: 'Russo One', sans-serif;
+            font-size: 14px;
+            border-bottom: 3px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .window-controls span {
+            display: inline-block;
+            width: 12px; height: 12px;
+            background: #fff;
+            border: 2px solid var(--border-color);
+            margin-left: 5px;
+        }
+
+        .window-body {
+            padding: 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-family: 'Russo One', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #2d2d2d;
+            text-shadow: 3px 3px 0px #fff;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            text-decoration: none;
+            color: var(--border-color);
+            background: var(--accent-yellow);
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--border-color);
+            background: #fff;
+        }
+
+        .btn-primary {
+            background: #a78bfa;
+            color: white;
+        }
+
+        .marquee-container {
+            background: var(--border-color);
+            color: #fff;
+            padding: 8px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .retro-list {
+            list-style: none;
+        }
+
+        .retro-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .retro-list li::before {
+            content: "►";
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 4px solid #8b5cf6;
+            padding-left: 15px;
+            margin: 15px 0;
+            background: rgba(255,255,255,0.5);
+            padding: 10px;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .status-item {
+            background: #fff;
+            border: 2px solid var(--border-color);
+            padding: 10px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon { font-size: 1.2rem; }
+
+        .donate-box {
+            background: #fffbe6;
+            border: 2px dashed var(--border-color);
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        .card-number {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            word-break: break-all;
+            margin-top: 5px;
+            display: block;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 20px 0;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .window-header { font-size: 12px; }
+            h1 { font-size: 2rem; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <div class="top-bar">
-            <div class="top-bar-content">
-                <div class="logo-main">
-                    <button class="menu-toggle">Меню</button>
-                </div>
-                <div class="search-box">
-                    <input type="text" placeholder="Поиск">
-                    <button type="submit">
-                        <img src="images/icons/search.png" alt="Поиск">
-                    </button>
-                </div>
-                <a href="#" id="login-link" style="display: inline;">Войти</a>
-                <div id="profile-container" style="display: none;">
-                    <div class="profile-circle">
-                        <img id="profile-image" style="display: none;" src="" alt="Ваш профиль">
-                    </div>
-                    <span id="profile-name" style="display: none;"></span>
-                    <button id="logout-button" style="display: none;">Выйти</button>
-                    <button type="button" id="download-profile" style="display: none;">Скачать профиль</button>
+
+    <div class="container">
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                ✨ 11 ЛЕТ МЕЧТЫ ✨ 80 ЧЕЛОВЕК В КОМАНДЕ ✨ НОВАЯ СЕРИЯ УЖЕ СКОРО ✨ ПЕЙТЕ ЧАЙ И СМОТРИТЕ МИЛЕНАД ✨
+            </div>
+        </div>
+
+        <div class="window hero">
+            <div class="window-header">
+                <span>Milenad.exe</span>
+                <div class="window-controls"><span></span><span></span><span></span></div>
+            </div>
+            <div class="window-body">
+                <h1>МИТА ЛОВИТ<br>ЛЕМОНАД</h1>
+                <p class="subtitle">Инди-мультсериал про чай, магию и найденную семью.<br>16+ | Комедия | Фэнтези | Драма</p>
+                
+                <div class="btn-group">
+                    <a href="https://www.youtube.com/@TROPOproject" target="_blank" class="btn btn-primary">▶ СМОТРЕТЬ</a>
+                    <a href="#support" class="btn">☕ ПОДДЕРЖАТЬ</a>
                 </div>
             </div>
         </div>
-    </header>
-    <script src="js/main.js"></script>
-    <div class="banner">
-        <div class="banner-content">
-          <img class="floating-image" src="images\hush.png" alt="Тише, дорогая Мита">
+
+        <div class="window">
+            <div class="window-header">
+                <span>Synopsis.txt</span>
+                <div class="window-controls"><span></span><span></span><span></span></div>
+            </div>
+            <div class="window-body">
+                <p style="margin-bottom: 15px;"><strong>> ЛОГЛАЙН:</strong></p>
+                <p>Мила забыла выпить чай, вот ее и сбила карета. Теперь пока она не перестанет путать имя Лемайтяя с названием чая, карета продолжит следовать за ней.</p>
+                <br>
+                <p>13-летняя бунтарка сбегает от отца-тирана и попадает в мир, где цвет волос выдает эмоции, а бывшие злодеи работают психологами. Ей придется спасать новых друзей от распада, чтобы самой не вернуться туда, откуда сбежала.</p>
+            </div>
         </div>
-        <img src="images/banner.png" alt="Баннер TROTA_project">
-      </div>
-    <div class="content-wrapper">
-        <nav>
-            <ul class="menu">
-                <li class="fade-in"><a href="index.html"><img src="images\logo.png" alt="Главная"><span>Главная</span></a></li>
-                <li class="fade-in"><a href="manga.html"><img src="images/icons/manga.png" alt=""><span>Манга</span></a></li>
-                <li class="fade-in"><a href="series.html"><img src="images/icons/series.png" alt="Серии"><span>Серии</span></a></li>
-                <li class="fade-in"><a href="news.html"><img src="images/icons/news.png" alt="Новости"><span>Новости</span></a></li>
-                <li class="fade-in"><a href="trotapedia.html"><img src="images/icons/wiki.png" alt="Тротапедия"><span>Тротапедия</span></a></li>
-                <li class="fade-in"><a href="books.html"><img src="images/icons/books.png" alt="Книги"><span>Книги</span></a></li>
-                <li class="fade-in"><a href="songs.html"><img src="images/icons/songs.png" alt="Песни"><span>Песни</span></a></li>
-                <li class="fade-in"><a href="fanzone.html"><img src="images/icons/fanzone.png" alt="Фан-зона"><span>Фан-зона</span></a></li>
-                <li class="fade-in"><a href="games.html"><img src="images/icons/games.png" alt="Игры"><span>Игры</span></a></li>
-                <li class="fade-in"><a href="https://trota-project.store/"><img src="images/icons/merch.gif" alt="Мерч"><span>Мерч</span></a></li>
-                <li class="fade-in"><a href="community.html"><img src="images/icons/community.png" alt=" Чайная"><span> Чайная</span></a></li>
-                <li class="fade-in"><a href="schedule.html"><img src="images/icons/schedule.gif" alt="График выхода"><span>График</span></a></li>
-                <li class="fade-in"><a href="gallery.html"><img src="images/icons/gallery.png" alt="Галерея"><span>Галерея</span></a></li>
-                <li class="fade-in"><a href="feedback.html"><img src="images/icons/feedback.png" alt="Обратная связь"><span>Обратная связь</span></a></li>
-                <li class="fade-in"><a href="
-                    creators.html"><img src="images/icons/creators.gif" alt="О создателях"><span>Создатели</span></a></li>
+
+        <div class="window">
+            <div class="window-header">
+                <span>Storytime.log</span>
+                <div class="window-controls"><span></span><span></span><span></span></div>
+            </div>
+            <div class="window-body">
+                <div class="quote">
+                    «Еще в 3-м классе мне пришла идея этого проекта. Тогда у меня не было друзей и знаний об анимации. Сегодня вокруг нас — настоящие профи. Мы сдержали обещание выпускать серии регулярно. НАС УЖЕ 80 ЧЕЛОВЕК! Маленькая детская мечта превратилась в нечто большее.»
+                    <br><br>— Стерис
+                </div>
+            </div>
+        </div>
+
+        <div class="window">
+            <div class="window-header">
+                <span>Episodes_Status.dat</span>
+                <div class="window-controls"><span></span><span></span><span></span></div>
+            </div>
+            <div class="window-body">
+                <ul class="retro-list">
+                    <li>[OK] Серия 1: Прикольно сбежала</li>
+                    <li>[OK] Серия 2: Чай, куклы и злая тётка</li>
+                    <li>[OK] Серия 3: Без чая не убежишь</li>
+                    <li style="color: #8b5cf6; font-weight: bold;">[LOADING] Серия 4: "Откровения карапузов" — 25 декабря!</li>
                 </ul>
-            </nav>
-    
-            <div class="main-content">
-                <div class="info-block">
-                    <div class= "logo">
-                            <img src="images/logo.png" alt="Логотип TROTA_project">
-                    </div>
-                    <div class="description">
-                        <h1>Тише, дорогая Мита</h1>
-                        <p id="short-description">
-                            Здесь выходит мультсериал "Тише, дорогая Мита", который подходит для подростков и взрослых (16+).
-                            <a href="#" id="show-more">Еще</a>
-                        </p>
-                    </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="https://www.youtube.com/@TROPOproject" target="_blank" class="btn">Перейти на YouTube канал</a>
                 </div>
-    
-                <main>
-                    <!-- Здесь будет контент главной страницы -->
-                    <h2>Последние видео</h2>
-                    <div class="video-grid">
-                        <!-- Пример видео -->
-                        <div class="video-item" width="90%">
-                            <div class="video-container">
-                                <iframe src="https://vk.com/video_ext.php?oid=-211078761&id=456239066&hd=1"
-                                        frameborder="0" allowfullscreen allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                            </div>
-                            
-                            <style>
-                            .video-container {
-                                position: relative;
-                                width: 100%; /* Занимает всю доступную ширину родительского элемента */
-                                padding-bottom: 56.25%; /* Соотношение сторон 16:9 (высота = 9/16 * ширина) */
-                                height: 0;
-                                overflow: hidden;
-                            }
-                            
-                            .video-container iframe {
-                                position: absolute;
-                                top: 0;
-                                left: 0;
-                                width: 100%;
-                                height: 100%;
-                            }
-                            </style>
-                            <h3>ПЕРВАЯ СЕРИЯ - ВОЛШЕБНОЕ ШОУ | ТИШЕ, ДОРОГАЯ МИТА</h3>
-                                <p>Это был вызов создать серию с полного нуля за месяц! Мною были заново придуман весь сюжет, создан аниматик, все риги и 130+ фонов! Это был подвиг.
-                                    Часть задач не успевая я доверила своим друзьям, и потратила почти 15 тысяч на песню, озвучку и прочее. Я очень старалась сделать ее так круто как могу, наливайте чайок, я надеюсь, вам она понравится!
-                                </p>
-                        </div>
-                    </div>
-                </main>
             </div>
         </div>
-    
-        <footer id="social-links">
-        <table>
-            <tr>
-                <td><a href="https://vk.com/trota_project"><img src="images\icons\vk.png" alt="ВКонтакте"><span>ВКонтакте</span></a></td>
-                <td><a href="https://t.me/TROTA_project"><img src="images\icons\tg.png" alt="Telegram"><span>Telegram</span></a></td>
-                <td><a href="https://www.youtube.com/@TROTA_project"><img src="images\icons\youtube.png" alt="YouTube"><span>YouTube</span></a></td>
-            </tr>
-            <tr>
-                <td><a href="https://boosty.to/trota_project"><img src="images\icons\boosty.png" alt="Boosty"><span>Boosty</span></a></td>
-                <td><a href="https://www.tiktok.com/@trota_project"><img src="images\icons\tiktok.png" alt="TikTok"><span>TikTok</span></a></td>
-                <td><a href="https://t.me/MirrorQuick"><img src="images\icons\autor.png" alt="Автор"><span>Автор</span></a></td>
-            </tr>
-        </table>
-        <br>
-        <p>© 2025 TROTA_project. Все права защищены.</p>
-    </footer>
 
-    <!-- Модальное окно -->
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>Описание</h2>
-            <p>Здесь выходит мультсериал "Тише, дорогая Мита", который подходит для подростков и взрослых (16+).</p>
-            <p>Девочка-подросток Мита из малого технического городка чувствует себя очень подавленно и одиноко из-за ссор с отцом. Во время побега ее сбивает фургон двух эксцентричных, но добрых актеров, что помогают людям из больших городов решать проблемы при помощи особой методики – куклотерапии.</p>
-            <p>Ссылки: 
-                <table>
-                    <tr>
-                        <td><a href="https://vk.com/trota_project"><img src="images\icons\vk.png" alt="ВКонтакте"><span>ВКонтакте</span></a></td>
-                        <td><a href="https://t.me/TROTA_project"><img src="images\icons\tg.png" alt="Telegram"><span>Telegram</span></a></td>
-                        <td><a href="https://www.youtube.com/@TROTA_project"><img src="images\icons\youtube.png" alt="YouTube"><span>YouTube</span></a></td>
-                    </tr>
-                    <tr>
-                        <td><a href="https://boosty.to/trota_project"><img src="images\icons\boosty.png" alt="Boosty"><span>Boosty</span></a></td>
-                        <td><a href="https://www.tiktok.com/@trota_project"><img src="images\icons\tiktok.png" alt="TikTok"><span>TikTok</span></a></td>
-                        <td><a href="https://t.me/MirrorQuick"><img src="images\icons\autor.png" alt="Автор"><span>Автор</span></a></td>
-                    </tr>
-                </table>
-            <button id="copy-link-modal">Поделиться сайтом</button>
+        <div class="window" id="support">
+            <div class="window-header">
+                <span>Contact_Support.ini</span>
+                <div class="window-controls"><span></span><span></span><span></span></div>
+            </div>
+            <div class="window-body">
+                <p><strong>> СОТРУДНИЧЕСТВО:</strong> <a href="https://t.me/Steriees" style="color: #8b5cf6;">@Steriees</a></p>
+                
+                <div class="donate-box">
+                    <p><strong>☕ ПОДДЕРЖАТЬ ПРОЕКТ (НА ЧАЙ И СЕРИИ):</strong></p>
+                    <br>
+                    <p>🐚 <strong>Boosty:</strong> <a href="https://boosty.to/steriees" target="_blank">boosty.to/steriees</a></p>
+                    <br>
+                    <p>☕️ <strong>Т-Банк:</strong></p>
+                    <span class="card-number">2200 7007 5660 9540</span>
+                </div>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="https://t.me/TROPOproject" target="_blank" class="btn" style="background: #fff;">Telegram</a>
+                    <a href="https://www.tiktok.com/@tropoproject" target="_blank" class="btn" style="background: #fff;">TikTok</a>
+                </div>
+            </div>
         </div>
+
+        <footer>
+            © 2026-7 Проект ТРОПО. Сделано с 💜 и чаем.<br>
+        </footer>
+
     </div>
 
-    <!-- Модальное окно для профиля -->
-    <div id="profile-modal" class="modal">
-        <div class="modal-content">
-            <span class="close" id="profile-modal-close">&times;</span>
-            <h2>Создание профиля</h2>
-            <form id="profile-form">
-                <label for="name">Имя:</label><br>
-                <input type="text" id="name" name="name"><br><br>
-
-                <label for="age">Возраст:</label><br>
-                <input type="number" id="age" name="age"><br><br>
-
-                <label for="photo">Фото профиля:</label><br>
-                <input type="file" id="photo" name="photo" accept="image/*"><br><br>
-
-                <label for="world">Выберите мир:</label><br>
-                <select id="world" name="world">
-                    <option value="books">Книги (Флагеба)</option>
-                    <option value="series">Сериал (Техно)</option>
-                </select><br><br>
-
-                <div id="books-options" style="display: none;">
-                    <label for="element">Стихия:</label><br>
-                    <input type="text" id="element" name="element"><br>
-                    <p>Ваша раса: <span id="race"></span></p><br>
-                </div>
-
-                <div id="series-options" style="display: none;">
-                    <label for="color">Любимый цвет для рамки профиля:</label><br>
-                    <input type="color" id="color" name="color" value="#000000"><br><br>
-                </div>
-
-                <label for="character">Выберите персонажа:</label><br>
-                <select id="character" name="character">
-                    <option value="Mitaella">Митаэлла</option>
-                    <option value="Pavel">Павел</option>
-                    <option value="Polina">Полина</option>
-                    <option value="Lelya">Лёля</option>
-                    <option value="Kamilla">Камилла</option>
-                    <option value="Vano">Вано</option>
-                    <option value="Don Grigoryev">Дон Григорьев</option>
-                    <option value="Yasherka">Ящерка</option>
-                    <option value="Limmanuel">Лиммануэль</option>
-                    <option value="Nina">Нина</option>
-                    <option value="Malvina">Мальвина</option>
-                    <option value="Adelaida">Аделаида</option>
-                    <option value="Teo">Тео</option>
-                     <option value="Loki">Локи</option>
-                </select><br><br>
-                <div class="profile-info">
-                    <p>Игр сыграно: <span id="games-played">0</span></p>
-                    <p>Лучший счет: <span id="best-score">0</span></p>
-                    <p>Всего конфет: <span id="total-candies">0</span></p>
-                </div>
-
-                <button type="button" id="save-profile">Сохранить профиль</button>
-                <button type="button" id="load-profile">Загрузить профиль</button>
-
-            </form>
-        </div>
-    </div>
-
-    <script>
-        const showMoreLink = document.getElementById('show-more');
-        const modal = document.getElementById('modal');
-        const closeBtn = document.querySelector('.close');
-        const copyLinkButtonModal = document.getElementById('copy-link-modal');
-
-        showMoreLink.addEventListener('click', function(event) {
-            event.preventDefault(); // Предотвращаем переход по ссылке
-            modal.style.display = 'block'; // Показываем модальное окно
-        });
-
-        closeBtn.addEventListener('click', function() {
-            modal.style.display = 'none'; // Закрываем модальное окно
-        });
-
-        window.addEventListener('click', function(event) {
-            if (event.target == modal) {
-                modal.style.display = 'none'; // Закрываем модальное окно при клике вне его
-            }
-        });
-
-       copyLinkButtonModal.addEventListener('click', function() {
-            navigator.clipboard.writeText(window.location.href)
-                .then(() => {
-                    alert('Ссылка скопирована!');
-                })
-                .catch(err => {
-                    console.error('Не удалось скопировать ссылку: ', err);
-                    alert('Не удалось скопировать ссылку (браузер не поддерживает)');
-                });
-        });
-    </script>
-    <script src="js\replics.js"></script>
-    <script src="js/profile.js"></script>
 </body>
 </html>
